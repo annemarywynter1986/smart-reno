@@ -6,6 +6,7 @@
     "test": "playwright test",
     "test:smoke": "playwright test --project=smoke",
     "report": "playwright show-report",
+    "report:build": "node scripts/build-report.mjs",
     "typecheck": "tsc --noEmit",
     "codegen": "playwright codegen https://smartreno.io/partners/apply"
   },

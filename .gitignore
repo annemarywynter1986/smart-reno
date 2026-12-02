@@ -4,3 +4,5 @@ node_modules/
 /playwright/.auth/
 .env
 *.log
+# Regenerable intermediate (rebuild with: npm run report:build)
+report.html

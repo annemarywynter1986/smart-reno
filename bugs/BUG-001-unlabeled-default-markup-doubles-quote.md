@@ -20,11 +20,19 @@ In the New Quote builder, the **Markup Multiplier** dropdown is empty by default
 ## Actual
 
 - **LINE COST:** `$450.00`  (correct: 3 × (100 + 50))
-- **Subtotal (with markup):** `$900.00`  ← doubled
-- **Markup Multiplier:** *(dropdown blank — nothing selected)*
+- **Subtotal (with markup):** `$900.00`  ← exactly 2× the cost basis
 - NJ tax (6.625%) applied on $900 → `$59.63`
 - **Total:** `$959.63`
-- Internal Profit Analysis: Materials $300, Labor $150, **Gross Profit $450, Gross Margin 50.0%** (i.e. the system is treating the entered amounts as cost and adding a 100% margin)
+- Internal Profit Analysis: Materials $300, Labor $150, **Gross Profit $450, Gross Margin 50.0%** (i.e. the system is treating the entered amounts as cost and adding a 100% / 2× markup)
+
+### The multiplier displayed does not match the markup applied
+
+The behavior was **inconsistent across two runs**, which is itself the problem:
+
+- **Run 1 (first session):** Markup Multiplier dropdown was **blank**, subtotal `$900.00`.
+- **Run 2 (evidence shot):** Markup Multiplier auto-showed **"20% (1.20×)"** — yet the subtotal was **still `$900.00`**.
+
+$450 × 1.20 = **$540**, not $900. The effective multiplier is exactly **2.0×** regardless of what the field shows. So the number in the Markup Multiplier control is not the number actually used to compute the client price. Changing the dropdown value did not change the $900 subtotal in the brief check performed. Whatever the intended default, **the displayed multiplier and the computed subtotal must agree**, and right now they don't.
 
 ## Expected
 

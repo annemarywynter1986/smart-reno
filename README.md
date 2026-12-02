@@ -37,6 +37,33 @@ npm run test:smoke               # runs setup (login) + smoke
 npm run report                   # open the HTML report
 ```
 
+## Email-ready report
+
+A self-contained PDF with embedded screenshot evidence is committed at
+[`SmartReno-QA-Report.pdf`](SmartReno-QA-Report.pdf) — send it as-is. Rebuild it
+after changing findings or evidence:
+
+```bash
+npm run report:build   # regenerates report.html + SmartReno-QA-Report.pdf
+```
+
+Evidence images live in [`bugs/evidence/`](bugs/evidence/).
+
+## Automation / CI
+
+`.github/workflows/smoke.yml` runs on push, PR, a weekly cron, and manual
+dispatch:
+
+- **typecheck** — always.
+- **smoke** — only when `SMARTRENO_EMAIL` / `SMARTRENO_PASSWORD` repo secrets are
+  set (so forks and credential-less runs stay green); uploads the Playwright
+  HTML report as an artifact.
+- **report** — on manual dispatch, rebuilds the PDF and publishes it as an
+  artifact.
+
+Add the two secrets under *Settings → Secrets and variables → Actions* to turn
+the live smoke job on.
+
 ## What's covered today
 
 - **Navigation:** all 31 primary contractor routes paint a heading without a crash banner; unknown routes hit the 404 page.
