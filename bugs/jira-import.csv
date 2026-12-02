@@ -1,0 +1,8 @@
+Summary,Issue Type,Priority,Severity,Component,Status,Description
+"Quote subtotal silently doubles when no markup multiplier is selected",Bug,High,High,Quotes,Open,"Markup Multiplier dropdown is blank by default yet Subtotal (with markup) = 2x the entered cost basis (3x(100+50)=450 -> subtotal 900). No visible markup applied. Money path. Confirm intended default or label it. See BUG-001."
+"Onboarding step 1 accepts invalid input and advances",Bug,High,Medium,Onboarding,Open,"Step 1 validates presence but not validity: accepts 1-char address, years=-3, crew=99999999, website 'not a url', and javascript:alert(1) in a social URL field. All persist to Company Profile. See BUG-002."
+"Onboarding progress percent disagrees across three surfaces",Bug,Low,Low,Onboarding,Open,"Dashboard card shows 25%/50% while wizard header shows 11%/22% for the same steps (9-step vs coarser denominator). See BUG-003."
+"Quote number shown in builder differs from saved number",Bug,Low,Low,Quotes,Open,"Pre-save QUOTE # (#8419) differs from persisted number (#5138) for the same quote. See BUG-004."
+"Quote vs Estimate terminology mixed in one flow",Bug,Low,Low,Quotes,Open,"Same object labeled New Quote / Untitled Estimate; routes /quotes/new -> /estimates/{id}. Pick one term. See BUG-005."
+"Form inputs lack programmatic labels and aria-invalid",Bug,Low,Medium,Accessibility,Open,"Inputs not associated with labels; validation errors carry no aria-invalid/aria-describedby; onboarding stepper buttons have no accessible name. WCAG exposure. See BUG-006."
+"/contractor/login spins on Loading profile forever",Bug,Low,Low,Routing,Open,"Reserved word 'login' is swallowed by the /contractor/{slug} profile route and never resolves to 404 or sign-in. See BUG-007."

@@ -1,0 +1,24 @@
+{
+  "name": "smartreno-qa",
+  "version": "1.0.0",
+  "description": "Playwright smoke suite + exploratory defect reports for the SmartReno contractor portal (smartreno.io)",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=smoke",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "codegen": "playwright codegen https://smartreno.io/partners/apply"
+  },
+  "author": "Anne Mary Wynter",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
